@@ -66,6 +66,9 @@ const classifyError = (err) => {
     if (/Invalid object name/i.test(text)) {
         return { status: 500, msg: "Comments table not found (check COMMENTS_TABLE / that row_comments exists)", retryable: false };
     }
+    if (err?.number === 2628 || err?.number === 8152) {
+        return { status: 500, msg: "Comment is longer than the database allows (the Comments column needs to be NVARCHAR(MAX))", retryable: false };
+    }
     if (["ETIMEOUT", "ESOCKET", "ECONNCLOSED", "ELOGIN"].includes(err?.code)) {
         return { status: 503, msg: "Database temporarily unavailable, retry", retryable: true };
     }

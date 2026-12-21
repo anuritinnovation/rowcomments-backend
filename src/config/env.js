@@ -38,7 +38,7 @@ const env = {
     hmacSecret: process.env.HMAC_SECRET,
     hmacWindowMs: toInt(process.env.HMAC_TIME_WINDOW_MS, 5 * 60 * 1000),
 
-    maxCommentLength: toInt(process.env.MAX_COMMENT_LENGTH, 4000),
+    maxCommentLength: toInt(process.env.MAX_COMMENT_LENGTH, 7000),
     maxBatchItems: toInt(process.env.MAX_BATCH_ITEMS, 50),
     maxLookupKeys: toInt(process.env.MAX_LOOKUP_KEYS, 5000),
     batchConcurrency: toInt(process.env.BATCH_CONCURRENCY, 4),

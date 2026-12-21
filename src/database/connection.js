@@ -114,7 +114,7 @@ const db = {
                     .request()
                     .input("CommentCode", SQL.UniqueIdentifier, CommentCode)
                     .input("FilterJSON", SQL.NVarChar(SQL.MAX), FilterJSON)
-                    .input("Comments", SQL.NVarChar(4000), Comments)
+                    .input("Comments", SQL.NVarChar(SQL.MAX), Comments)
                     .input("ReportName", SQL.NVarChar(200), ReportName)
                     .input("UserName", SQL.NVarChar(256), Username)
                     .input("KPI", SQL.NVarChar(SQL.MAX), KPI)

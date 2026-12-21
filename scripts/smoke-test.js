@@ -98,6 +98,15 @@ const pct = (arr, p) => [...arr].sort((a, b) => a - b)[Math.min(arr.length - 1, 
         concurrent.map((r) => `${r.ms}ms`).join(", ")
     );
 
+    const longText = "x".repeat(7000);
+    const longSave = await post(API, { action: "save", CommentCode: crypto.randomUUID(), ...base, Comments: longText });
+    const afterLong = await post(`${API}/lookup`, { keys: [FilterJSON] });
+    check(
+        "7,000-character comment is saved and read back in full",
+        longSave.status === 200 && afterLong.json?.data?.comments?.[0]?.Comments === longText,
+        longSave.status === 200 ? `${longSave.ms} ms` : `${longSave.status} ${longSave.json?.msg ?? ""}`
+    );
+
     const t0 = Date.now();
     const batch = await post(`${API}/batch`, {
         items: [
